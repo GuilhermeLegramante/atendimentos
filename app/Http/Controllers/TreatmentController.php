@@ -74,7 +74,7 @@ class TreatmentController extends Controller
             'person' => $person,
         ];
 
-        return ReportFactory::getBasicPdf('portrait', 'reports.treatments-list-model', $args, $fileName);
+        return ReportFactory::getBasicPdf('landscape', 'reports.treatments-list-model', $args, $fileName);
     }
 
     public function dentalTreatmentGuide(Request $request)
