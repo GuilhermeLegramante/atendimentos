@@ -18,7 +18,9 @@ class ReportFactory
 
         $pdf->loadView($view, $args);
 
-        // Renderizar o PDF antes de acessar o canvas
+        // Definir tamanho e orientação antes de renderizar
+        $pdf->setPaper('a4', $orientation);
+
         $pdf->render();
 
         // Obter altura da página
@@ -27,13 +29,13 @@ class ReportFactory
 
         // Adicionar número de páginas no rodapé
         $canvas->page_text(
-            490,                    // Posição X (ajuste se necessário para centralizar)
-            $height - 12,           // Posição Y, próximo ao rodapé
+            490,
+            $height - 12,
             "Página: {PAGE_NUM}/{PAGE_COUNT}",
-            null,                   // Fonte padrão
-            6                       // Tamanho da fonte
+            null,
+            6
         );
-        
-        return $pdf->setPaper('a4', $orientation)->stream($fileName);
+
+        return $pdf->stream($fileName);
     }
 }
